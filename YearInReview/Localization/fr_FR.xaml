@@ -63,6 +63,7 @@
     <sys:String x:Key="LOC_YearInReview_ReadableTime_MinutePart">{0} min</sys:String>
     <sys:String x:Key="LOC_YearInReview_Settings_DisplayLargeTimeInHours">Afficher une grande quantité de temps en heures (par opposition à des jours)</sys:String>
     <sys:String x:Key="LOC_YearInReview_Settings_Error_UsernameEmpty">Le nom d'utilisateur ne peut pas être vide.</sys:String>
+    <sys:String x:Key="LOC_YearInReview_Settings_ExcludeHiddenGames">Exclude hidden games</sys:String>
     <sys:String x:Key="LOC_YearInReview_Settings_ExportFormat">Format d'exportation</sys:String>
     <sys:String x:Key="LOC_YearInReview_Settings_ExportSettingsHeader">Exporter</sys:String>
     <sys:String x:Key="LOC_YearInReview_Settings_ExportWithImages">Exporter avec les images</sys:String>

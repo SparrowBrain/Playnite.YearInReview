@@ -63,6 +63,7 @@
     <sys:String x:Key="LOC_YearInReview_ReadableTime_MinutePart">{0} мин</sys:String>
     <sys:String x:Key="LOC_YearInReview_Settings_DisplayLargeTimeInHours">Покажи голяма част от времето в часове (вместо в дни)</sys:String>
     <sys:String x:Key="LOC_YearInReview_Settings_Error_UsernameEmpty">Потребителското име не може да е празно.</sys:String>
+    <sys:String x:Key="LOC_YearInReview_Settings_ExcludeHiddenGames">Exclude hidden games</sys:String>
     <sys:String x:Key="LOC_YearInReview_Settings_ExportFormat">Формат за експортиране</sys:String>
     <sys:String x:Key="LOC_YearInReview_Settings_ExportSettingsHeader">Експорт</sys:String>
     <sys:String x:Key="LOC_YearInReview_Settings_ExportWithImages">Експорт с изображения</sys:String>

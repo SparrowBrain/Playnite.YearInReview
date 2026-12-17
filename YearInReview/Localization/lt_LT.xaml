@@ -63,6 +63,7 @@
     <sys:String x:Key="LOC_YearInReview_ReadableTime_MinutePart">{0} min</sys:String>
     <sys:String x:Key="LOC_YearInReview_Settings_DisplayLargeTimeInHours">Dideles laiko apimtis rodyti valandomis (ne dienomis)</sys:String>
     <sys:String x:Key="LOC_YearInReview_Settings_Error_UsernameEmpty">Vartotojo vardo laukelis negali būti tuščias.</sys:String>
+    <sys:String x:Key="LOC_YearInReview_Settings_ExcludeHiddenGames">Exclude hidden games</sys:String>
     <sys:String x:Key="LOC_YearInReview_Settings_ExportFormat">Eksporto formatas</sys:String>
     <sys:String x:Key="LOC_YearInReview_Settings_ExportSettingsHeader">Eksportas</sys:String>
     <sys:String x:Key="LOC_YearInReview_Settings_ExportWithImages">Išsaugoti su paveikslėliais</sys:String>
