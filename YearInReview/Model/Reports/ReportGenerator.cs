@@ -13,6 +13,7 @@ namespace YearInReview.Model.Reports
 	{
 		private readonly IPlayniteAPI _playniteApi;
 		private readonly IDateTimeProvider _dateTimeProvider;
+		private readonly IHiddenGamesFilter _hiddenGamesFilter;
 		private readonly IGameActivityExtension _gameActivityExtension;
 		private readonly ISpecificYearActivityFilter _specificYearActivityFilter;
 		private readonly IEmptyActivityFilter _emptyActivityFilter;
@@ -21,6 +22,7 @@ namespace YearInReview.Model.Reports
 		public ReportGenerator(
 			IPlayniteAPI playniteApi,
 			IDateTimeProvider dateTimeProvider,
+			IHiddenGamesFilter hiddenGamesFilter,
 			IGameActivityExtension gameActivityExtension,
 			ISpecificYearActivityFilter specificYearActivityFilter,
 			IEmptyActivityFilter emptyActivityFilter,
@@ -28,6 +30,7 @@ namespace YearInReview.Model.Reports
 		{
 			_playniteApi = playniteApi;
 			_dateTimeProvider = dateTimeProvider;
+			_hiddenGamesFilter = hiddenGamesFilter;
 			_gameActivityExtension = gameActivityExtension;
 			_specificYearActivityFilter = specificYearActivityFilter;
 			_emptyActivityFilter = emptyActivityFilter;
@@ -36,8 +39,7 @@ namespace YearInReview.Model.Reports
 
 		public async Task<IReadOnlyCollection<Report1970>> GenerateAllYears()
 		{
-			var games = _playniteApi.Database.Games;
-			var activities = await _gameActivityExtension.GetActivityForGames(games);
+			var activities = await GetGameActivities();
 			var allYears = activities.SelectMany(x => x.Items).Select(x => x.DateSession.Year).Distinct();
 
 			var currentYear = _dateTimeProvider.GetNow().Year;
@@ -55,12 +57,19 @@ namespace YearInReview.Model.Reports
 
 		public async Task<Report1970> Generate(int year)
 		{
-			var games = _playniteApi.Database.Games;
-			var activities = await _gameActivityExtension.GetActivityForGames(games);
+			var activities = await GetGameActivities();
 			var specificYearActivities = _specificYearActivityFilter.GetActivityForYear(year, activities);
 			var nonEmptyActivities = _emptyActivityFilter.RemoveEmpty(specificYearActivities);
 
 			return _composer1970.Compose(year, nonEmptyActivities);
+		}
+
+		private async Task<IReadOnlyCollection<Activity>> GetGameActivities()
+		{
+			var allGames = _playniteApi.Database.Games;
+			var games = _hiddenGamesFilter.RemoveHiddenGamesIfNeeded(allGames);
+			var activities = await _gameActivityExtension.GetActivityForGames(games);
+			return activities;
 		}
 	}
 }

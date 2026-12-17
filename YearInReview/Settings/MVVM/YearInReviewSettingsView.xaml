@@ -51,6 +51,7 @@
             <StackPanel>
                 <CheckBox IsChecked="{Binding Settings.SaveWithImages}" Content="{DynamicResource LOC_YearInReview_Settings_SaveWithImages}" />
                 <CheckBox IsChecked="{Binding Settings.ShowCurrentYearReport}" Content="{DynamicResource LOC_YearInReview_Settings_ShowCurrentYearReport}" />
+                <CheckBox IsChecked="{Binding Settings.ExcludeHiddenGames}" Content="{DynamicResource LOC_YearInReview_Settings_ExcludeHiddenGames}" />
             </StackPanel>
         </GroupBox>
         <GroupBox Header="{DynamicResource LOC_YearInReview_Settings_ExportSettingsHeader}">

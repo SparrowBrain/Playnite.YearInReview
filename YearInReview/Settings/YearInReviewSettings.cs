@@ -13,6 +13,7 @@ namespace YearInReview.Settings
 		private bool _saveWithImages;
 		private bool _displayLargeTimeInHours;
 		private bool _showCurrentYearReport;
+		private bool _excludeHiddenGames;
 
 		public YearInReviewSettings()
 		{
@@ -57,6 +58,12 @@ namespace YearInReview.Settings
 		{
 			get => _showCurrentYearReport;
 			set => SetValue(ref _showCurrentYearReport, value);
+		}
+
+		public bool ExcludeHiddenGames
+		{
+			get => _excludeHiddenGames;
+			set => SetValue(ref _excludeHiddenGames, value);
 		}
 
 		public RememberedChoice ExportWithImages { get; set; }

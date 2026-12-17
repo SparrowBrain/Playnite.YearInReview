@@ -12,6 +12,8 @@
     <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <Deterministic>true</Deterministic>
+    <RunSettingsFilePath>
+    </RunSettingsFilePath>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -65,7 +67,9 @@
     <Compile Include="Model\Exceptions\InvalidReportFileException.cs" />
     <Compile Include="Model\ExportFormat.cs" />
     <Compile Include="Model\Filters\EmptyActivityFilter.cs" />
+    <Compile Include="Model\Filters\HiddenGamesFilter.cs" />
     <Compile Include="Model\Filters\IEmptyActivityFilter.cs" />
+    <Compile Include="Model\Filters\IHiddenGamesFilter.cs" />
     <Compile Include="Model\Reports\1970\MVVM\AddedGameViewModel.cs" />
     <Compile Include="Model\Reports\1970\MVVM\FriendPlaytimeLeaderboardViewModel.cs" />
     <Compile Include="Model\Reports\1970\MVVM\ReportTexts.cs" />

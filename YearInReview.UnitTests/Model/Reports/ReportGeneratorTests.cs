@@ -23,11 +23,13 @@ namespace YearInReview.UnitTests.Model.Reports
 		public async Task Generate_YearGiven_GeneratesSpecificYearReport(
 			[Frozen] IPlayniteAPI playniteApi,
 			[Frozen] IGameDatabaseAPI gameDatabaseApi,
+			[Frozen] IHiddenGamesFilter hiddenGamesFilter,
 			[Frozen] IGameActivityExtension gameActivityExtension,
 			[Frozen] ISpecificYearActivityFilter specificYearActivityFilter,
 			[Frozen] IEmptyActivityFilter emptyActivityFilter,
 			[Frozen] IComposer1970 composer,
-			TestableItemCollection<Game> games,
+			TestableItemCollection<Game> allGames,
+			List<Game> games,
 			List<Activity> activities,
 			List<Activity> specificYearActivities,
 			List<Activity> nonEmptyActivities,
@@ -37,7 +39,8 @@ namespace YearInReview.UnitTests.Model.Reports
 		{
 			// Arrange
 			A.CallTo(() => playniteApi.Database).Returns(gameDatabaseApi);
-			A.CallTo(() => gameDatabaseApi.Games).Returns(games);
+			A.CallTo(() => gameDatabaseApi.Games).Returns(allGames);
+			A.CallTo(() => hiddenGamesFilter.RemoveHiddenGamesIfNeeded(allGames)).Returns(games);
 			A.CallTo(() => gameActivityExtension.GetActivityForGames(games)).Returns(activities);
 			A.CallTo(() => specificYearActivityFilter.GetActivityForYear(year, activities)).Returns(specificYearActivities);
 			A.CallTo(() => emptyActivityFilter.RemoveEmpty(specificYearActivities)).Returns(nonEmptyActivities);
@@ -55,11 +58,13 @@ namespace YearInReview.UnitTests.Model.Reports
 		public async Task GenerateAllYears_GenerateAllYearReports(
 			[Frozen] IPlayniteAPI playniteApi,
 			[Frozen] IGameDatabaseAPI gameDatabaseApi,
+			[Frozen] IHiddenGamesFilter hiddenGamesFilter,
 			[Frozen] IGameActivityExtension gameActivityExtension,
 			[Frozen] ISpecificYearActivityFilter specificYearActivityFilter,
 			[Frozen] IEmptyActivityFilter emptyActivityFilter,
 			[Frozen] IComposer1970 composer,
-			TestableItemCollection<Game> games,
+			TestableItemCollection<Game> allGames,
+			List<Game> games,
 			List<Activity> activities,
 			List<Activity> specificYearActivities1,
 			List<Activity> specificYearActivities2,
@@ -83,7 +88,8 @@ namespace YearInReview.UnitTests.Model.Reports
 			}
 
 			A.CallTo(() => playniteApi.Database).Returns(gameDatabaseApi);
-			A.CallTo(() => gameDatabaseApi.Games).Returns(games);
+			A.CallTo(() => gameDatabaseApi.Games).Returns(allGames);
+			A.CallTo(() => hiddenGamesFilter.RemoveHiddenGamesIfNeeded(allGames)).Returns(games);
 			A.CallTo(() => gameActivityExtension.GetActivityForGames(games)).Returns(activities);
 			A.CallTo(() => specificYearActivityFilter.GetActivityForYear(year1, activities)).Returns(specificYearActivities1);
 			A.CallTo(() => specificYearActivityFilter.GetActivityForYear(year2, activities)).Returns(specificYearActivities2);
@@ -106,11 +112,13 @@ namespace YearInReview.UnitTests.Model.Reports
 		public async Task GenerateAllYears_DoesNotGenerateCurrentYearReport(
 			[Frozen] IPlayniteAPI playniteApi,
 			[Frozen] IGameDatabaseAPI gameDatabaseApi,
+			[Frozen] IHiddenGamesFilter hiddenGamesFilter,
 			[Frozen] IGameActivityExtension gameActivityExtension,
 			[Frozen] ISpecificYearActivityFilter specificYearActivityFilter,
 			[Frozen] IEmptyActivityFilter emptyActivityFilter,
 			[Frozen] IDateTimeProvider dateTimeProvider,
-			TestableItemCollection<Game> games,
+			TestableItemCollection<Game> allGames,
+			List<Game> games,
 			List<Activity> activities,
 			List<Activity> specificYearActivities,
 			List<Activity> nonEmptyActivities,
@@ -125,7 +133,8 @@ namespace YearInReview.UnitTests.Model.Reports
 
 			A.CallTo(() => dateTimeProvider.GetNow()).Returns(new DateTime(currentYear, 2, 2));
 			A.CallTo(() => playniteApi.Database).Returns(gameDatabaseApi);
-			A.CallTo(() => gameDatabaseApi.Games).Returns(games);
+			A.CallTo(() => gameDatabaseApi.Games).Returns(allGames);
+			A.CallTo(() => hiddenGamesFilter.RemoveHiddenGamesIfNeeded(allGames)).Returns(games);
 			A.CallTo(() => gameActivityExtension.GetActivityForGames(games)).Returns(activities);
 			A.CallTo(() => specificYearActivityFilter.GetActivityForYear(currentYear, activities)).Returns(specificYearActivities);
 			A.CallTo(() => emptyActivityFilter.RemoveEmpty(specificYearActivities)).Returns(nonEmptyActivities);

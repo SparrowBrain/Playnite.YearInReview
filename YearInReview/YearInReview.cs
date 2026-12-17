@@ -242,6 +242,7 @@ namespace YearInReview
 				playtimeCalendarAggregator,
 				hourlyPlaytimeAggregator,
 				addedGamesAggregator);
+			var hiddenGamesFilter = new HiddenGamesFilter(_settingsViewModel);
 			var gameActivityExtension = new GameActivityExtension(Api.Paths.ExtensionsDataPath);
 			var specificYearActivityFilter = new SpecificYearActivityFilter();
 			var reportPersistence = new ReportPersistence(GetPluginUserDataPath());
@@ -249,6 +250,7 @@ namespace YearInReview
 			var reportGenerator = new ReportGenerator(
 				Api,
 				dateTimeProvider,
+				hiddenGamesFilter,
 				gameActivityExtension,
 				specificYearActivityFilter,
 				emptyActivityFilter,
